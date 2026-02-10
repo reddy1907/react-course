@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    
+    <div class="js-container"></div>
+    <script src="react-basics.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+      
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      //  const button = <button>Good Job!</button>;
+      //  const paragraph= <p>My name is Reddy</p>;
+    
+      const design = (
+        <div>
+            <p>Cotton socks</p>
+            <p>Product cost:${productcost}</p>
+            <button>Add to cart</button>
+      </div>
+      );
+       
+      const design2 =(
+          <div> 
+              <p>Product cost:$ {productcost}</p>
+              <p>Shipping cost:$ {shippingcost}</p>
+              <p>Total cost:${totalcost}</p>
+              <button>Place your order</button>
+          </div>
+      );
+
+
+      const today = dayjs().format('MMMM D, YYYY');
+      console.log(today);
+
+      const design3 = (
+        <div> 
+             <p>Today is {today}</p>
+        </div>
+      );
+
+      const time = dayjs().format('hh:mm:ss');
+      console.log(time);
+
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(design3);
+      //ReactDOM.createRoot(container).render(productcost);
+    </script>
+  </body>
+</html>
