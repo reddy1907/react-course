@@ -45,18 +45,18 @@
                 <img src={imageSrc} width="150"/>
                 <p>{name}</p>
             
-            {
-                    discountprice ?(
-                    <>
+            {discountprice ?(
+                <>
                     <del>
                         <p>Price: ${price}</p>  
                     </del>
                     <p>Discount price: ${discountprice}</p>
-                    </>
+                </>
                 ):(
                     <p>Price: ${price}</p>  
                 )
             }
+            
                   <button> Add to Cart</button>
         </div>
         );

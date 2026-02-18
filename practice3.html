@@ -15,29 +15,47 @@
         
        
 
-    function Count(){
-    const [count,setcount] = React.useState(0);
-
-     function handleClick(){
-          setcount(count+1);
+    function Count({countname,setcountname}){
+   
+     function counthandle(){
+          setcountname(countname+1);
     }
     return(
-        <button onClick={handleClick}>Clicked {count} times</button>
+        <button onClick={counthandle}>Clicked {countname} times</button>
         );
-    return(
-         <button onclick={reset}> Reset {count} </button>
-    );
-    }
     
-     
+    
+  }
+
+  function Reset({countname,setcountname}){
+        
+    function resethandle(){
+      setcountname(0);
+    }
+          return(
+            <button onClick={resethandle}> Reset </button>
+          );
+  }
      
 
 
        function App(){
+      const [count,setcount] = React.useState(0);
+
         return(
             <>
-           <Count/>
-           
+           <Count
+             countname={count}
+             setcountname={setcount}
+           />
+           <Count
+             countname={count}
+             setcountname={setcount}
+           />
+           <Reset
+             countname={count}
+             setcountname={setcount}
+           />
            </>
        );
        }
