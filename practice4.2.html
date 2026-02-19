@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Practice 4</title>
+    <style>
+
+    </style>
+  </head>
+  <body>
+    
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        
+       function App(){
+        const[currentTime,setcurrentTime] = React.useState(dayjs().format('hh:mm:ss'));
+        React.useEffect(() => {
+            const interval = setInterval(() => {
+                setcurrentTime(dayjs().format('hh:mm:ss'));
+            },1000);
+        
+          return() => clearInterval(interval);
+          },[]);
+          console.log('runcode');
+           return(
+            <p>currentTime :{currentTime}</p>
+       );
+       }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App/>);
+    </script>
+  </body>
+</html>

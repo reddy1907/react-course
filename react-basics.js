@@ -8,6 +8,3 @@ console.log(shippingcost);
 const totalcost = productcost+shippingcost;
 console.log(totalcost);
 
-setInterval(() => {
-    console.log(dayjs().format('hh:mm:ss'));
-}, 1000);

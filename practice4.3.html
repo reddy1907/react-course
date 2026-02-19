@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Practice 4</title>
+    <style>
+        .clicked{
+            background-color: rgb(25,135,84);
+            
+        }
+
+          
+    </style>
+  </head>
+  <body>
+    
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        
+       function App(){  
+        const [count, setCount] = React.useState(0);
+        const intervalRef = React.useRef(null);
+
+          function counts(){
+                setCount(count+1);
+          }
+          function countsReset(){
+                setCount(0);
+          }
+          function autoClick(){
+
+              if (intervalRef.current) {
+                clearInterval(intervalRef.current);
+                intervalRef.current = null;
+                return;
+            }
+              intervalRef.current = setInterval(() => {
+                setCount(c=>c+1);
+              },1000)
+          }
+
+           return(
+           <> 
+            <button
+               className="clicked"
+               onClick={counts}
+            >
+                Clicked {count} times
+            </button>
+            <button
+              className="reset" 
+              onClick={countsReset}
+            >
+                Reset
+            </button>
+            <button
+               className="auto-click"
+               onClick={autoClick}
+            >
+               Auto Click
+            </button>
+            <button>
+               stop
+            </button>
+        </>
+       );
+       }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App/>);
+    </script>
+  </body>
+</html>
